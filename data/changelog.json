@@ -1,5 +1,69 @@
 [
   {
+    "date": "2026-11-30",
+    "message": "Updated Boost Mobile 80GB pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Boost Mobile 110GB pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Boost Mobile 140GB pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Boost Mobile 180GB pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 50/20 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 100/20 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 750/50 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated amaysim NBN 1000/100 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Belong NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Belong NBN 100/20 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Belong NBN 50/20 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Belong NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-11-30",
+    "message": "Updated Belong NBN 1000/100 pricing"
+  },
+  {
     "date": "2026-11-29",
     "message": "Updated Lyca Mobile 120GB pricing"
   },
@@ -94,69 +158,5 @@
   {
     "date": "2026-11-15",
     "message": "Updated Aussie Broadband NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband 45GB pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband 100GB pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband 180GB pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-14",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-13",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-13",
-    "message": "Updated Optus NBN 25/10 pricing"
-  },
-  {
-    "date": "2026-11-13",
-    "message": "Updated Optus NBN 50/20 pricing"
-  },
-  {
-    "date": "2026-11-13",
-    "message": "Updated Optus NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-11-13",
-    "message": "Updated Optus NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Updated Tangerine NBN 25/10 pricing"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Updated Tangerine NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Added Kogan Mobile 35GB plan"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Added Kogan Mobile 40GB plan"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Added Kogan Mobile 130GB plan"
-  },
-  {
-    "date": "2026-11-12",
-    "message": "Added Kogan Mobile 240GB plan"
   }
 ]
