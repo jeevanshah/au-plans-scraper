@@ -1,5 +1,167 @@
 [
   {
+    "date": "2026-12-01",
+    "provider": "Telstra",
+    "serviceType": "nbn",
+    "tier": "NBN 50",
+    "title": "Essential NBN 50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        49.0,
+        69.0
+      ],
+      "promoMonths": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Telstra",
+    "serviceType": "nbn",
+    "tier": "NBN 100",
+    "title": "Premium NBN 100",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        49.0,
+        69.0
+      ],
+      "promoMonths": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Telstra",
+    "serviceType": "nbn",
+    "tier": "NBN 750",
+    "title": "Ultimate NBN 750",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        59.0,
+        89.0
+      ],
+      "promoMonths": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Telstra",
+    "serviceType": "nbn",
+    "tier": "NBN 1000",
+    "title": "Ultrafast NBN 1000",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        64.0,
+        99.0
+      ],
+      "promoMonths": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Pentanet",
+    "serviceType": "nbn",
+    "tier": "NBN 100/20",
+    "title": "Family NBN 100/20",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        84.0,
+        99.0
+      ],
+      "promoMonths": [
+        9,
+        null
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Pentanet",
+    "serviceType": "nbn",
+    "tier": "NBN 100/40",
+    "title": "Pro+ NBN 100/40",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        94.0,
+        109.0
+      ],
+      "promoMonths": [
+        9,
+        null
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Pentanet",
+    "serviceType": "nbn",
+    "tier": "NBN 500/50",
+    "title": "Family NBN 500/50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        84.0,
+        99.0
+      ],
+      "promoMonths": [
+        9,
+        null
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Pentanet",
+    "serviceType": "nbn",
+    "tier": "NBN 750/50",
+    "title": "Elite NBN 750/50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        94.0,
+        119.0
+      ],
+      "promoMonths": [
+        9,
+        null
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Pentanet",
+    "serviceType": "nbn",
+    "tier": "NBN 1000/100",
+    "title": "Prime NBN 1000/100",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        99.0,
+        129.0
+      ],
+      "promoMonths": [
+        9,
+        null
+      ]
+    }
+  },
+  {
     "date": "2026-11-30",
     "provider": "amaysim",
     "serviceType": "nbn",

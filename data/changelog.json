@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-01",
+    "message": "Updated Telstra NBN 25 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Telstra NBN 50 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Telstra NBN 100 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Telstra NBN 750 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Telstra NBN 1000 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Pentanet NBN 100/20 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Pentanet NBN 100/40 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Pentanet NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Pentanet NBN 750/50 pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "message": "Updated Pentanet NBN 1000/100 pricing"
+  },
+  {
     "date": "2026-11-30",
     "message": "Updated Boost Mobile 80GB pricing"
   },
@@ -114,49 +158,5 @@
   {
     "date": "2026-11-18",
     "message": "Updated Vodafone 220GB pricing"
-  },
-  {
-    "date": "2026-11-18",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-17",
-    "message": "Updated Boost Mobile 180GB pricing"
-  },
-  {
-    "date": "2026-11-17",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-17",
-    "message": "Updated Vodafone NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-11-17",
-    "message": "Updated Vodafone NBN 750/50 pricing"
-  },
-  {
-    "date": "2026-11-17",
-    "message": "Updated Vodafone NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-16",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband NBN 25/10 pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband NBN 50/20 pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-11-15",
-    "message": "Updated Aussie Broadband NBN 1000/100 pricing"
   }
 ]

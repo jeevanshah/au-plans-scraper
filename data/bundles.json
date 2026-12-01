@@ -1830,36 +1830,6 @@
     }
   },
   {
-    "id": "bundle-tangerine-nbn-1000-cba-perk",
-    "provider": "Tangerine",
-    "title": "NBN 1000 + CBA 30% Off Perk",
-    "tier": "NBN 1000",
-    "serviceType": "bundle",
-    "broadbandName": "UltraSpeedy NBN 1000/100",
-    "broadbandSpeed": "1000/100 Mbps",
-    "secondaryName": "Commonwealth Bank Customer Perk",
-    "secondaryType": "bank_perk",
-    "promoPrice": 80.43,
-    "regularPrice": 114.9,
-    "promoMonths": 12,
-    "totalFirstYear": 965.16,
-    "totalSixMonth": 482.58,
-    "annualSavings": 413.64,
-    "discountMonthly": 34.47,
-    "url": "https://www.tangerinetelecom.com.au/nbn/nbn-broadband",
-    "bundleRule": {
-      "hasBundle": true,
-      "type": "bank_perk",
-      "discountMonthly": 34.47,
-      "shortLabel": "30% Off for CBA Customers",
-      "label": "30% off NBN for 12 months for CommBank Customers",
-      "description": "Commonwealth Bank (CBA) customers receive an exclusive 30% discount on Tangerine NBN plans for the first 12 months.",
-      "howToGet": "Sign up via the CommBank app Yello perks section or pay your Tangerine bill using an eligible CommBank card.",
-      "realityCheck": "After month 12, the discount ends and reverts to Tangerine's standard in-market rate; set a calendar reminder to review.",
-      "cisUrl": "https://www.tangerinetelecom.com.au/critical-information-summaries"
-    }
-  },
-  {
     "id": "bundle-amaysim-nbn-25-15gb-mobile-sim",
     "provider": "amaysim",
     "title": "NBN 25 + 15GB Mobile SIM",
