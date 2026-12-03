@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-03",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
     "date": "2026-12-02",
     "message": "Added Vodafone 65GB plan"
   },
@@ -153,10 +157,6 @@
   },
   {
     "date": "2026-11-21",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-20",
     "message": "Updated Lyca Mobile 120GB pricing"
   }
 ]
