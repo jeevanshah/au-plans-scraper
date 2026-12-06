@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-06",
+    "message": "Updated Vodafone 220GB pricing"
+  },
+  {
+    "date": "2026-12-06",
+    "message": "Updated Vodafone 420GB pricing"
+  },
+  {
+    "date": "2026-12-06",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
+    "date": "2026-12-06",
+    "message": "Updated Vodafone NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-06",
+    "message": "Updated Vodafone NBN 750/50 pricing"
+  },
+  {
+    "date": "2026-12-06",
+    "message": "Updated Vodafone NBN 1000/100 pricing"
+  },
+  {
     "date": "2026-12-05",
     "message": "Updated Lyca Mobile 120GB pricing"
   },
@@ -133,30 +157,6 @@
   },
   {
     "date": "2026-11-28",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-27",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-26",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-25",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-24",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-23",
-    "message": "Updated Boost Mobile 140GB pricing"
-  },
-  {
-    "date": "2026-11-23",
     "message": "Updated Lyca Mobile 120GB pricing"
   }
 ]
