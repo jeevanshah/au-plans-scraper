@@ -1,5 +1,89 @@
 [
   {
+    "date": "2026-12-07",
+    "provider": "Optus",
+    "serviceType": "nbn",
+    "tier": "NBN 25/10",
+    "title": "Basic NBN 25/10",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        63.0,
+        73.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Optus",
+    "serviceType": "nbn",
+    "tier": "NBN 50/20",
+    "title": "Everyday NBN 50/20",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        77.0,
+        87.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Optus",
+    "serviceType": "nbn",
+    "tier": "NBN 1000/100",
+    "title": "Ultrafast NBN 1000/100",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        109.0,
+        119.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Kogan Internet",
+    "serviceType": "nbn",
+    "tier": "NBN 50",
+    "title": "Silver NBN 50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        68.9,
+        69.9
+      ]
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Kogan Internet",
+    "serviceType": "nbn",
+    "tier": "NBN 100",
+    "title": "Gold NBN 100",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        68.9,
+        69.9
+      ]
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Kogan Internet",
+    "serviceType": "nbn",
+    "tier": "NBN 500",
+    "title": "Gold Plus NBN 500",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        68.9,
+        69.9
+      ]
+    }
+  },
+  {
     "date": "2026-12-06",
     "provider": "Vodafone",
     "serviceType": "mobile",

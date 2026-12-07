@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-07",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Optus NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Optus NBN 50/20 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Optus NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Optus NBN 1000/100 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Kogan Internet NBN 50 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Kogan Internet NBN 100 pricing"
+  },
+  {
+    "date": "2026-12-07",
+    "message": "Updated Kogan Internet NBN 500 pricing"
+  },
+  {
     "date": "2026-12-06",
     "message": "Updated Vodafone 220GB pricing"
   },
@@ -126,37 +158,5 @@
   {
     "date": "2026-11-30",
     "message": "Updated amaysim NBN 750/50 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated amaysim NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Belong NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Belong NBN 100/20 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Belong NBN 50/20 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Belong NBN 25/10 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Belong NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-29",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-11-28",
-    "message": "Updated Lyca Mobile 120GB pricing"
   }
 ]
