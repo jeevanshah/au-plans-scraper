@@ -1,211 +1,211 @@
 {
   "Aussie Broadband (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:07.813754+00:00",
+    "last_success": "2026-12-08T14:04:22.688394+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
   },
   "Tangerine (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:12.784269+00:00",
+    "last_success": "2026-12-08T14:04:26.380890+00:00",
     "consecutive_failures": 0,
     "plan_count": 2
   },
   "Telstra (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:15.055178+00:00",
+    "last_success": "2026-12-08T14:04:29.474227+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
   },
   "Dodo (nbn)": {
     "status": "error",
     "last_success": "2026-12-06T14:04:35.700538+00:00",
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "plan_count": 6
   },
   "Superloop (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:40.276079+00:00",
+    "last_success": "2026-12-08T14:04:56.286299+00:00",
     "consecutive_failures": 0,
     "plan_count": 7
   },
   "Exetel (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:42.335910+00:00",
+    "last_success": "2026-12-08T14:04:59.209104+00:00",
     "consecutive_failures": 0,
     "plan_count": 1
   },
   "TPG (mobile)": {
-    "status": "ok",
+    "status": "error",
     "last_success": "2026-12-07T14:06:02.930642+00:00",
-    "consecutive_failures": 0,
+    "consecutive_failures": 1,
     "plan_count": 2
   },
   "Telstra (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:05.329994+00:00",
+    "last_success": "2026-12-08T14:05:20.406083+00:00",
     "consecutive_failures": 0,
     "plan_count": 3
   },
   "iiNet (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:05:56.053506+00:00",
+    "last_success": "2026-12-08T14:05:11.559247+00:00",
     "consecutive_failures": 0,
     "plan_count": 3
   },
   "amaysim (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:07.271392+00:00",
+    "last_success": "2026-12-08T14:05:22.927341+00:00",
     "consecutive_failures": 0,
     "plan_count": 13
   },
   "Vodafone (mobile)": {
     "status": "error",
     "last_success": "2026-12-06T14:05:23.397955+00:00",
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "plan_count": 3
   },
   "Kogan Mobile (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:25.865211+00:00",
+    "last_success": "2026-12-08T14:05:42.449844+00:00",
     "consecutive_failures": 0,
     "plan_count": 7
   },
   "Felix (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:27.829168+00:00",
+    "last_success": "2026-12-08T14:05:45.332688+00:00",
     "consecutive_failures": 0,
     "plan_count": 3
   },
   "Boost Mobile (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:30.543337+00:00",
+    "last_success": "2026-12-08T14:05:47.796549+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   },
   "ALDImobile (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:32.906191+00:00",
+    "last_success": "2026-12-08T14:05:49.627201+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   },
   "Dodo (mobile)": {
     "status": "error",
     "last_success": "2026-12-06T14:05:43.245633+00:00",
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "plan_count": 3
   },
   "Aussie Broadband (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:51.387483+00:00",
+    "last_success": "2026-12-08T14:06:07.114799+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Vodafone (nbn)": {
     "status": "error",
     "last_success": "2026-12-06T14:05:56.274131+00:00",
-    "consecutive_failures": 1,
+    "consecutive_failures": 2,
     "plan_count": 3
   },
   "SpinTel (nbn)": {
     "status": "error",
     "last_success": "2026-10-11T14:08:42.355294+00:00",
-    "consecutive_failures": 56,
+    "consecutive_failures": 57,
     "plan_count": 6
   },
   "TPG (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:07:22.218999+00:00",
+    "last_success": "2026-12-08T14:06:38.202705+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   },
   "Flip (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:07:32.853382+00:00",
+    "last_success": "2026-12-08T14:06:48.921692+00:00",
     "consecutive_failures": 0,
     "plan_count": 3
   },
   "Moose Mobile (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:07:45.512931+00:00",
+    "last_success": "2026-12-08T14:07:01.888227+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Swoop (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:07:55.917756+00:00",
+    "last_success": "2026-12-08T14:07:12.112801+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Neptune Internet (nbn)": {
     "status": "error",
     "last_success": "2026-10-22T14:10:04.669250+00:00",
-    "consecutive_failures": 45,
+    "consecutive_failures": 46,
     "plan_count": 12
   },
   "More Telecom (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:14.090861+00:00",
+    "last_success": "2026-12-08T14:07:31.664551+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Purple Connect (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:17.751253+00:00",
+    "last_success": "2026-12-08T14:07:34.447425+00:00",
     "consecutive_failures": 0,
     "plan_count": 7
   },
   "Arctel (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:23.947409+00:00",
+    "last_success": "2026-12-08T14:07:40.580650+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Optus (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:38.333525+00:00",
+    "last_success": "2026-12-08T14:07:54.589971+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Leaptel (nbn)": {
-    "status": "error",
-    "last_success": "2026-11-26T14:08:18.056604+00:00",
-    "consecutive_failures": 11,
+    "status": "ok",
+    "last_success": "2026-12-08T14:08:11.482881+00:00",
+    "consecutive_failures": 0,
     "plan_count": 13
   },
   "amaysim (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:56.357244+00:00",
+    "last_success": "2026-12-08T14:08:14.922247+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   },
   "Pentanet (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:08:58.607259+00:00",
+    "last_success": "2026-12-08T14:08:17.686150+00:00",
     "consecutive_failures": 0,
     "plan_count": 7
   },
   "Future Broadband (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:02.125644+00:00",
+    "last_success": "2026-12-08T14:08:21.336332+00:00",
     "consecutive_failures": 0,
     "plan_count": 8
   },
   "Mint Telecom (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:13.109985+00:00",
+    "last_success": "2026-12-08T14:08:30.856460+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
   },
   "Mate (nbn)": {
     "status": "error",
     "last_success": "2026-12-01T14:09:34.738696+00:00",
-    "consecutive_failures": 6,
+    "consecutive_failures": 7,
     "plan_count": 8
   },
   "Launtel (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:24.350102+00:00",
+    "last_success": "2026-12-08T14:08:41.298255+00:00",
     "consecutive_failures": 0,
     "plan_count": 11
   },
@@ -217,79 +217,79 @@
   },
   "Kogan Internet (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:28.229244+00:00",
+    "last_success": "2026-12-08T14:08:45.224633+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   },
   "Starlink (satellite)": {
     "status": "error",
     "last_success": "2026-11-20T14:09:42.749674+00:00",
-    "consecutive_failures": 17,
+    "consecutive_failures": 18,
     "plan_count": 3
   },
   "Activ8me (satellite)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:10:30.266268+00:00",
+    "last_success": "2026-12-08T14:09:55.775956+00:00",
     "consecutive_failures": 0,
     "plan_count": 3
   },
   "Leaptel (opticomm)": {
-    "status": "error",
-    "last_success": "2026-11-25T14:09:24.237912+00:00",
-    "consecutive_failures": 12,
+    "status": "ok",
+    "last_success": "2026-12-08T14:09:39.276194+00:00",
+    "consecutive_failures": 0,
     "plan_count": 11
   },
   "Swoop (opticomm)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:10:16.609358+00:00",
+    "last_success": "2026-12-08T14:09:42.033915+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Carbon Comms (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:35.699599+00:00",
+    "last_success": "2026-12-08T14:08:52.942294+00:00",
     "consecutive_failures": 0,
     "plan_count": 15
   },
   "Mate (mobile)": {
     "status": "error",
     "last_success": "2026-12-01T14:08:15.002450+00:00",
-    "consecutive_failures": 6,
+    "consecutive_failures": 7,
     "plan_count": 4
   },
   "Belong (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:38.210676+00:00",
+    "last_success": "2026-12-08T14:08:56.387795+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
   },
   "Southern Phone (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:40.791496+00:00",
+    "last_success": "2026-12-08T14:08:58.279550+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
   },
   "SkyMesh (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:09:49.685002+00:00",
+    "last_success": "2026-12-08T14:09:08.130468+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Activ8me (nbn)": {
     "status": "error",
     "last_success": "2026-12-03T14:11:08.349155+00:00",
-    "consecutive_failures": 4,
+    "consecutive_failures": 5,
     "plan_count": 3
   },
   "Buddy Telco (nbn)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:10:00.945092+00:00",
+    "last_success": "2026-12-08T14:09:22.165493+00:00",
     "consecutive_failures": 0,
     "plan_count": 4
   },
   "Lyca Mobile (mobile)": {
     "status": "ok",
-    "last_success": "2026-12-07T14:06:53.150831+00:00",
+    "last_success": "2026-12-08T14:06:08.813418+00:00",
     "consecutive_failures": 0,
     "plan_count": 6
   }
