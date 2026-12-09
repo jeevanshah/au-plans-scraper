@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 50/20 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 100/20 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 750/50 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo NBN 1000/100 pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Vodafone 65GB pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo 40GB pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Dodo 80GB pricing"
+  },
+  {
+    "date": "2026-12-09",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
     "date": "2026-12-08",
     "message": "Added Kogan Mobile 350GB plan"
   },
@@ -118,45 +158,5 @@
   {
     "date": "2026-12-01",
     "message": "Updated Telstra NBN 750 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Telstra NBN 1000 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Pentanet NBN 100/20 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Pentanet NBN 100/40 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Pentanet NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Pentanet NBN 750/50 pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "message": "Updated Pentanet NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Boost Mobile 80GB pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Boost Mobile 110GB pricing"
-  },
-  {
-    "date": "2026-11-30",
-    "message": "Updated Boost Mobile 140GB pricing"
   }
 ]
