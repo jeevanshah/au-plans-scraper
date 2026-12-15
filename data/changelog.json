@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-15",
+    "message": "Updated Superloop NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-12-15",
+    "message": "Updated Superloop NBN 750/50 pricing"
+  },
+  {
+    "date": "2026-12-15",
+    "message": "Updated Superloop NBN 1000/100 pricing"
+  },
+  {
+    "date": "2026-12-15",
+    "message": "Updated Exetel NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-15",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
     "date": "2026-12-14",
     "message": "Updated Lyca Mobile 120GB pricing"
   },
@@ -138,25 +158,5 @@
   {
     "date": "2026-12-06",
     "message": "Updated Vodafone NBN 750/50 pricing"
-  },
-  {
-    "date": "2026-12-06",
-    "message": "Updated Vodafone NBN 1000/100 pricing"
-  },
-  {
-    "date": "2026-12-05",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-04",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-03",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-02",
-    "message": "Added Vodafone 65GB plan"
   }
 ]

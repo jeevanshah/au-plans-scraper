@@ -1,5 +1,73 @@
 [
   {
+    "date": "2026-12-15",
+    "provider": "Superloop",
+    "serviceType": "nbn",
+    "tier": "NBN 25/10",
+    "title": "Everyday NBN 25/10",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        58.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "provider": "Superloop",
+    "serviceType": "nbn",
+    "tier": "NBN 750/50",
+    "title": "Megaspeed NBN 750/50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        84.0,
+        79.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "provider": "Superloop",
+    "serviceType": "nbn",
+    "tier": "NBN 1000/100",
+    "title": "Lightspeed NBN 1000/100",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        99.0,
+        84.0
+      ],
+      "regularPrice": [
+        99.0,
+        114.0
+      ],
+      "promoMonths": [
+        null,
+        6
+      ]
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "provider": "Exetel",
+    "serviceType": "nbn",
+    "tier": "NBN 500/50",
+    "title": "The One Plan NBN 500/50",
+    "billingCycleDays": null,
+    "changes": {
+      "promoPrice": [
+        80.0,
+        85.0
+      ],
+      "regularPrice": [
+        80.0,
+        85.0
+      ]
+    }
+  },
+  {
     "date": "2026-12-09",
     "provider": "Dodo",
     "serviceType": "nbn",
