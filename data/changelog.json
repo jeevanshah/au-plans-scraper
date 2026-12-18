@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-18",
+    "message": "Updated Vodafone 65GB pricing"
+  },
+  {
+    "date": "2026-12-18",
+    "message": "Updated Vodafone 220GB pricing"
+  },
+  {
+    "date": "2026-12-18",
+    "message": "Updated Vodafone 420GB pricing"
+  },
+  {
+    "date": "2026-12-18",
+    "message": "Updated Lyca Mobile 120GB pricing"
+  },
+  {
     "date": "2026-12-17",
     "message": "Updated Lyca Mobile 120GB pricing"
   },
@@ -142,21 +158,5 @@
   {
     "date": "2026-12-08",
     "message": "Added Kogan Mobile 60GB plan"
-  },
-  {
-    "date": "2026-12-08",
-    "message": "Added Kogan Mobile 80GB plan"
-  },
-  {
-    "date": "2026-12-08",
-    "message": "Added Kogan Mobile 140GB plan"
-  },
-  {
-    "date": "2026-12-08",
-    "message": "Added Kogan Mobile 300GB plan"
-  },
-  {
-    "date": "2026-12-08",
-    "message": "Updated Lyca Mobile 120GB pricing"
   }
 ]
