@@ -81,6 +81,10 @@ def scrape() -> list[MobilePlan]:
         seen_ids.add(plan_id)
 
         text = card.get_text(" ", strip=True)
+        # Data-only SIMs share the card layout but have no calls or texts, so
+        # they aren't phone plans. Every phone card lists its talk inclusion.
+        if "talk" not in text.lower():
+            continue
         has_promo = "plan-hasflag-true" in " ".join(card.get("class", []))
 
         base_price = float(card.get("data-base-price", "0"))

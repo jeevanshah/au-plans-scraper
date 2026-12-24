@@ -97,7 +97,27 @@ def test_dodo_nbn(monkeypatch):
     for p in plans:
         assert p.promo_price < p.price_monthly
         assert p.promo_end_date == "2026-09-01"
+        assert p.promo_period_months == 6
         assert p.tech_type in ("Fibre", "Fibre and FTTN")
+
+
+def test_dodo_nbn_intro_length_survives_a_new_discount(monkeypatch):
+    """Text of dodo.com/nbn on 2026-12-24, when "$30 MTH OFF" had become "$20 MTH OFF"."""
+    html = """<div class="plan-tile">$20 MTH OFF FOR 12 MONTHS EVERYDAY NBN25/10 $73.99 $53 . 99 /mth Plan price may change
+      Typical evening speeds (7–11pm): 25 Mbps download, 10 Mbps upload. Available connection types FTTN FTTC FTTB HFC FTTP
+      Offer ends 23 Feb 2027</div>"""
+    monkeypatch.setattr(dodo, "fetch_static", lambda url: BeautifulSoup(html, "lxml"))
+    [plan] = dodo.scrape()
+    assert (plan.promo_price, plan.promo_period_months, plan.price_monthly) == (53.99, 12, 73.99)
+
+
+def test_intro_price_without_a_length_fails_the_provider():
+    import run
+    ok = {"title": "A", "promoPrice": 50.0, "regularPrice": 70.0, "promoMonths": 6}
+    flat = {"title": "B", "promoPrice": 70.0, "regularPrice": 70.0, "promoMonths": None}
+    run._check_intro_lengths([ok, flat])
+    with pytest.raises(RuntimeError, match="C"):
+        run._check_intro_lengths([ok, {**ok, "title": "C", "promoMonths": None}])
 
 
 def test_superloop_nbn(monkeypatch):
@@ -358,7 +378,9 @@ def test_telstra_mobile(monkeypatch):
 def test_amaysim_mobile(monkeypatch):
     monkeypatch.setattr(mobile_amaysim, "fetch_static", lambda url: _soup("amaysim_mobile.html"))
     plans = mobile_amaysim.scrape()
-    assert len(plans) >= 10
+    assert len(plans) >= 9
+    # 30GB/$25 and 100GB/$50 on this page are data-only SIMs, not phone plans
+    assert not {"30GB", "100GB", "365GB"} & {p.plan_name for p in plans}
     for p in plans:
         assert p.provider == "amaysim"
         assert p.network == "Optus"
@@ -389,6 +411,7 @@ def test_amaysim_no_promo_end_date_without_promo_price(monkeypatch):
       <span data-mp-flag="">Bonus 10GB, ends soon</span>
       <span data-mp-data="">50</span>GB
       Ongoing is $35 for 50GB/28 days. Ends 30th July. New online services only.
+          Unlimited standard national talk &amp; text
       <div class="product-card-renewal">28 day renewal</div>
     </article>
     '''

@@ -148,6 +148,17 @@ def _is_stale(last_success: str | None) -> bool:
     return age.days >= STALE_AFTER_DAYS
 
 
+def _check_intro_lengths(deals: list[dict]) -> None:
+    """An intro price with no length can't be added up over a year, so the site
+    would price the plan at its full rate. Dodo's plans did that from 9 to 24
+    Dec 2026, after "$30 MTH OFF" on its page became "$20 MTH OFF". Fail the provider
+    instead: its last good prices stay up and the failure shows in meta.json."""
+    bad = [d["title"] for d in deals
+           if d.get("promoPrice") is not None and d["promoPrice"] < d["regularPrice"] and not d.get("promoMonths")]
+    if bad:
+        raise RuntimeError(f"intro price but no intro length: {', '.join(bad)}")
+
+
 def _load_json(path: Path):
     if not path.exists():
         return []
@@ -344,6 +355,7 @@ def main(argv: list[str] | None = None) -> int:
             if not plans:
                 raise RuntimeError("scrape() returned no plans")
             deals = [transform(p) for p in plans]
+            _check_intro_lengths(deals)
             all_deals.extend(deals)
             meta[meta_key] = {
                 "status": "ok",
