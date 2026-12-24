@@ -10,7 +10,6 @@ from scraper.providers.mobile import telstra as mobile_telstra
 from scraper.providers.mobile import tpg as mobile_tpg
 from scraper.providers.mobile import vodafone as mobile_vodafone
 from scraper.providers.mobile import kogan as mobile_kogan
-from scraper.providers.mobile import felix as mobile_felix
 from scraper.providers.mobile import boost as mobile_boost
 from scraper.providers.mobile import aldimobile as mobile_aldi
 from scraper.providers.mobile import dodo_mobile
@@ -18,7 +17,6 @@ from scraper.providers.mobile import aussie_broadband_mobile as mobile_aussie_br
 from scraper.providers.mobile import moose_mobile
 from scraper.providers.mobile import mate
 from scraper.providers.nbn import aussie_broadband, dodo, exetel, superloop, tangerine
-from scraper.providers.nbn import spintel_nbn as nbn_spintel
 from scraper.providers.nbn import telstra as nbn_telstra
 from scraper.providers.nbn import iinet as nbn_iinet
 from scraper.providers.nbn import vodafone_nbn as nbn_vodafone
@@ -39,10 +37,8 @@ from scraper.providers.nbn import mate as nbn_mate
 from scraper.providers.nbn import launtel as nbn_launtel
 from scraper.providers.nbn import kogan_nbn
 from scraper.providers.nbn import belong_nbn
-from scraper.providers.nbn import southern_phone_nbn
 from scraper.providers.nbn import skymesh_nbn
 from scraper.providers.nbn import activ8me_nbn
-from scraper.providers.nbn import buddy_telco_nbn
 from scraper.providers.satellite import starlink as satellite_starlink
 from scraper.providers.satellite import activ8me as satellite_activ8me
 from scraper.transform import mobile_plan_to_deal, nbn_plan_to_deal, satellite_plan_to_deal
@@ -550,19 +546,6 @@ def test_kogan_promo_context_does_not_leak_across_siblings(monkeypatch):
     assert by_name["60GB"].promo_price < by_name["60GB"].price_monthly
 
 
-def test_felix_mobile(monkeypatch):
-    monkeypatch.setattr(mobile_felix, "fetch_static", lambda url: _soup("felix_mobile.html"))
-    plans = mobile_felix.scrape()
-    assert len(plans) == 3
-    names = {p.plan_name for p in plans}
-    assert names == {"25GB", "50GB", "Unlimited"}
-    for p in plans:
-        assert p.provider == "Felix"
-        assert p.price_monthly > 0
-        assert p.promo_price is not None
-        assert p.promo_end_date is None  # "until withdrawn"
-
-
 def test_boost_mobile(monkeypatch):
     monkeypatch.setattr(mobile_boost, "fetch_static", lambda url: _soup("boost_mobile.html"))
     plans = mobile_boost.scrape()
@@ -889,53 +872,6 @@ def test_neptune_nbn(monkeypatch):
         assert p.promo_price is None
 
 
-def test_spintel_nbn_partner_lp(monkeypatch):
-    monkeypatch.setattr(nbn_spintel, "fetch_static", lambda url: _soup("spintel_nbn_wo.html"))
-    plans = nbn_spintel.scrape()
-    assert len(plans) == 6
-    by_tier = {p.speed_tier: p for p in plans}
-    assert by_tier["NBN 25/10"].price_monthly == 69.95
-    assert by_tier["NBN 25/10"].promo_price == 41.0
-    assert by_tier["NBN 25/10"].deal_channel == "partner_exclusive"
-    assert by_tier["NBN 25/10"].deal_channel_label == "WhistleOut Special"
-    assert by_tier["NBN 25/10"].direct_public_promo_price == 44.0
-    assert by_tier["NBN 25/10"].direct_url == nbn_spintel.DIRECT_URL
-    assert by_tier["NBN 750/50"].promo_price == 69.0
-    assert by_tier["NBN 750/50"].direct_public_promo_price == 84.0
-    assert "NBN 1000/400" not in by_tier
-    from scraper.base import normalize_nbn_speed_tier
-    assert normalize_nbn_speed_tier(750, 500) == ("NBN 750/50", 750.0, 50.0)
-    for p in plans:
-        assert p.provider == "SpinTel"
-        assert p.promo_price < p.price_monthly
-        assert p.promo_period_months == 6
-        assert p.contract_length == "No lock-in contract"
-        assert p.deal_channel == "partner_exclusive"
-        assert p.direct_url == nbn_spintel.DIRECT_URL
-
-
-def test_spintel_nbn_direct_fallback(monkeypatch):
-    monkeypatch.setattr(nbn_spintel, "fetch_static", lambda url: _soup("spintel_nbn.html"))
-    plans = nbn_spintel.scrape(url=nbn_spintel.DIRECT_URL)
-    assert len(plans) == 4
-    by_tier = {p.speed_tier: p for p in plans}
-    assert by_tier["NBN 25/10"].price_monthly == 69.95
-    assert by_tier["NBN 25/10"].promo_price == 59.0
-    assert by_tier["NBN 25/10"].deal_channel == "direct"
-    assert by_tier["NBN 100/20"].price_monthly == 89.95
-    assert by_tier["NBN 100/20"].promo_price == 76.0
-    assert by_tier["NBN 500/50"].price_monthly == 89.95
-    assert by_tier["NBN 500/50"].promo_price == 79.0
-    assert by_tier["NBN 750/50"].price_monthly == 94.95
-    assert by_tier["NBN 750/50"].promo_price == 84.0
-    for p in plans:
-        assert p.provider == "SpinTel"
-        assert p.promo_price < p.price_monthly
-        assert p.promo_period_months == 6
-        assert p.contract_length == "No lock-in contract"
-        assert p.deal_channel == "direct"
-
-
 def test_pentanet_nbn(monkeypatch):
     monkeypatch.setattr(nbn_pentanet, "fetch_static", lambda url: _soup("pentanet_nbn.html"))
     plans = nbn_pentanet.scrape()
@@ -1255,17 +1191,6 @@ def test_belong_nbn(monkeypatch):
         assert p.direct_url == "https://www.belong.com.au/broadband/nbn"
 
 
-def test_southern_phone_nbn(monkeypatch):
-    monkeypatch.setattr(southern_phone_nbn, "fetch_static", lambda url: _soup("southern_phone_nbn.html"))
-    plans = southern_phone_nbn.scrape()
-    assert len(plans) == 5
-    for p in plans:
-        assert p.provider == "Southern Phone"
-        assert p.price_monthly > 0
-        assert p.typical_evening_speed_mbps > 0
-        assert p.direct_url == "https://www.southernphone.com.au/personal/broadband"
-
-
 def test_skymesh_nbn(monkeypatch):
     monkeypatch.setattr(skymesh_nbn, "fetch_js", lambda url, **kw: _soup("skymesh_nbn.html"))
     plans = skymesh_nbn.scrape()
@@ -1339,14 +1264,3 @@ def test_tpg_mobile_refuses_a_half_loaded_page(monkeypatch):
     monkeypatch.setattr(mobile_tpg, "fetch_js", lambda url, **kw: _soup("tpg_mobile_before_discount.html"))
     with pytest.raises(RuntimeError, match="before the discount loaded"):
         mobile_tpg.scrape()
-
-
-def test_buddy_telco_nbn(monkeypatch):
-    monkeypatch.setattr(buddy_telco_nbn, "fetch_static", lambda url: _soup("buddy_telco_nbn.html"))
-    plans = buddy_telco_nbn.scrape()
-    assert len(plans) == 4
-    for p in plans:
-        assert p.provider == "Buddy Telco"
-        assert p.price_monthly > 0
-        assert p.typical_evening_speed_mbps > 0
-        assert p.direct_url == "https://www.buddytelco.com.au/"

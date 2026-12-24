@@ -75,7 +75,7 @@
     "status": "ok",
     "last_success": "2026-12-24T06:19:51.213911+00:00",
     "consecutive_failures": 0,
-    "plan_count": 3
+    "plan_count": 4
   },
   "Boost Mobile (mobile)": {
     "status": "ok",
@@ -108,10 +108,10 @@
     "plan_count": 3
   },
   "SpinTel (nbn)": {
-    "status": "error",
-    "last_success": "2026-10-11T14:08:42.355294+00:00",
-    "consecutive_failures": 76,
-    "plan_count": 6
+    "status": "ok",
+    "last_success": "2026-12-24T07:03:03.166067+00:00",
+    "consecutive_failures": 0,
+    "plan_count": 4
   },
   "TPG (nbn)": {
     "status": "ok",
@@ -263,12 +263,6 @@
     "consecutive_failures": 0,
     "plan_count": 5
   },
-  "Southern Phone (nbn)": {
-    "status": "ok",
-    "last_success": "2026-12-24T06:22:55.212345+00:00",
-    "consecutive_failures": 0,
-    "plan_count": 5
-  },
   "SkyMesh (nbn)": {
     "status": "ok",
     "last_success": "2026-12-24T06:23:04.223115+00:00",
@@ -280,12 +274,6 @@
     "last_success": "2026-12-24T06:23:12.901522+00:00",
     "consecutive_failures": 0,
     "plan_count": 5
-  },
-  "Buddy Telco (nbn)": {
-    "status": "ok",
-    "last_success": "2026-12-24T06:23:17.886838+00:00",
-    "consecutive_failures": 0,
-    "plan_count": 4
   },
   "Lyca Mobile (mobile)": {
     "status": "ok",
