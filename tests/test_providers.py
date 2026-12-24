@@ -1309,7 +1309,13 @@ def test_dodo_mobile_new_tiles(monkeypatch):
 def test_tpg_mobile_price_without_cents(monkeypatch):
     monkeypatch.setattr(mobile_tpg, "fetch_js", lambda url, **kw: _soup("tpg_mobile_dec2026.html"))
     assert [(p.data_allowance_gb, p.promo_price, p.price_monthly) for p in mobile_tpg.scrape()] == [
-        (30, 15.0, 30.0), (50, 15.0, 35.0), (100, 20.0, 45.0)]
+        (30, 15.0, 30.0), (50, 17.5, 35.0), (100, 22.5, 45.0)]
+
+
+def test_tpg_mobile_refuses_a_half_loaded_page(monkeypatch):
+    monkeypatch.setattr(mobile_tpg, "fetch_js", lambda url, **kw: _soup("tpg_mobile_before_discount.html"))
+    with pytest.raises(RuntimeError, match="before the discount loaded"):
+        mobile_tpg.scrape()
 
 
 def test_buddy_telco_nbn(monkeypatch):

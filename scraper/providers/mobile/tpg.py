@@ -37,8 +37,10 @@ def _extract_standalone_price(tail: str) -> float | None:
 def scrape() -> list[MobilePlan]:
     # Wait for the price text specifically, not just the card container -- the
     # card mounts before its price (fetched async) renders, so waiting on the
-    # bare container risks capturing a skeleton with no $ amount yet.
-    soup = fetch_js(URL, wait_selector=".plan__card:has-text('$')")
+    # bare container risks capturing a skeleton with no $ amount yet. The first
+    # $ amount is the full price; the promo price replaces it a few seconds
+    # later, hence settle_ms and the check on promo_price below.
+    soup = fetch_js(URL, wait_selector=".plan__card:has-text('$')", settle_ms=8000)
     cards = soup.find_all("div", class_=lambda c: c and "plan__card" in c)
     plans = []
     scraped_at = now_iso()
@@ -57,6 +59,11 @@ def scrape() -> list[MobilePlan]:
 
         data_gb, tier_name = header_match.groups()
         promo_dollars, promo_cents, promo_months = promo_match.groups()
+        promo_price = float(f"{promo_dollars}.{promo_cents or 0}")
+        if promo_price >= price_monthly:
+            raise RuntimeError(
+                f"TPG {tier_name}: promo ${promo_price} isn't below ${price_monthly}, so the page was read before the discount loaded"
+            )
         network_tech_match = NETWORK_TECH_RE.search(text)
 
         plans.append(
@@ -64,7 +71,7 @@ def scrape() -> list[MobilePlan]:
                 provider=PROVIDER,
                 plan_name=f"{tier_name} Plan",
                 price_monthly=price_monthly,
-                promo_price=float(f"{promo_dollars}.{promo_cents or 0}"),
+                promo_price=promo_price,
                 promo_period_months=int(promo_months),
                 contract_length="Month-to-month",
                 data_allowance_gb=float(data_gb),
