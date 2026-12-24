@@ -56,7 +56,7 @@ two fields get extracted per provider.
 Vodafone, SpinTel, TPG, Flip, Swoop, Neptune Internet, More Telecom, Purple Connect,
 Arctel, Optus, Leaptel, amaysim, Kogan Internet
 **Mobile:** TPG, Telstra, amaysim, Vodafone, Kogan Mobile, Felix, Boost Mobile,
-ALDImobile, Dodo, Aussie Broadband, Moose Mobile, MATE
+ALDImobile, Dodo, Aussie Broadband, Moose Mobile, MATE, Lyca Mobile, E.Tel
 **Satellite:** Starlink, Activ8me (Sky Muster resale) -- for NBN-dead-area
 customers with no fixed-line option at all
 

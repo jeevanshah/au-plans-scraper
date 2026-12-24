@@ -853,6 +853,15 @@ now a dict lookup keyed by `service_type` with a fallback to the raw value.
   2026-08-18) AND a live call to both `scrape()` functions against the real
   sites -- both returned the same plans/prices as the fixture-based tests.
 
+## Removed providers (24 Dec 2026)
+
+- **Buddy Telco:** bought by Tangerine, customers moved 16-19 March 2026.
+  buddytelco.com.au redirects to tangerine.com.au.
+- **Southern Phone NBN:** "We've stopped the sale of new broadband plans for now", no
+  date given. If https://www.southernphone.com.au/personal/broadband lists plans again,
+  write a new scraper that reads them. The old one returned typed-in prices.
+- `tests/test_typed_in_prices.py` fails if a provider file holds a price.
+
 ## Useful Reference Links & Network Discovery Tools
 
 - **IPinfo Australia ASN & Network Registry:** `https://ipinfo.io/countries/au`

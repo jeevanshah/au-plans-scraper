@@ -75,7 +75,9 @@ def nbn_plan_to_deal(plan: NbnPlan) -> dict:
 def mobile_plan_to_deal(plan: MobilePlan) -> dict:
     has_promo = plan.promo_price is not None
     data_desc = "Unlimited data" if plan.is_unlimited_data else f"{plan.data_allowance_gb:g}GB data"
-    tier = "Unlimited" if plan.is_unlimited_data else f"{plan.data_allowance_gb:g}GB"
+    tier = f"{plan.data_allowance_gb:g}GB" if not plan.is_unlimited_data else "Unlimited"
+    if plan.is_unlimited_data and plan.plan_name.lower().startswith("unlimited"):
+        tier = plan.plan_name.strip()  # Felix sells "Unlimited" and "Unlimited+", which are two plans
 
     if has_promo:
         description = (
@@ -88,7 +90,7 @@ def mobile_plan_to_deal(plan: MobilePlan) -> dict:
     # Include contract_length in the id (but not the displayed `tier` field below) --
     # some providers (e.g. Boost) sell the same data allowance under different expiry
     # periods (28-day vs 186-day vs 365-day), which would otherwise collide on tier alone.
-    id_key = f"{tier}-{plan.contract_length}"
+    id_key = f"{tier.replace('+', ' plus')}-{plan.contract_length}"
 
     deal = {
         "id": _make_id(plan.provider, id_key, plan.scraped_at),
