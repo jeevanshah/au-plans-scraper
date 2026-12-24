@@ -222,9 +222,9 @@
     "plan_count": 6
   },
   "Starlink (satellite)": {
-    "status": "error",
-    "last_success": "2026-11-20T14:09:42.749674+00:00",
-    "consecutive_failures": 38,
+    "status": "ok",
+    "last_success": "2026-12-24T07:36:59.371594+00:00",
+    "consecutive_failures": 0,
     "plan_count": 3
   },
   "Activ8me (satellite)": {
