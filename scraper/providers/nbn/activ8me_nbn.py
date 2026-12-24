@@ -1,4 +1,10 @@
-"""Activ8me NBN plans scraper. Dynamic fetch via Playwright."""
+"""Activ8me fixed-line NBN plans scraper. Dynamic fetch via Playwright.
+
+/internet/nbn-plans/ was removed in Dec 2026. Before that this scraper matched
+"Premium N", which is Activ8me's *satellite* naming, so Sky Muster prices were
+published as fixed-line NBN. Fixed-line plans are "Standard N", "Home Fast N" and
+"Super Fast N"; "Premium" is rejected on purpose.
+"""
 import logging
 import re
 
@@ -9,13 +15,15 @@ from scraper.schema import NbnPlan, now_iso
 logger = logging.getLogger("scraper.activ8me_nbn")
 
 PROVIDER = "Activ8me"
-URL = "https://www.activ8me.net.au/internet/nbn-plans/"
-DIRECT_URL = "https://www.activ8me.net.au/internet/nbn-plans/"
+URL = "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
+DIRECT_URL = URL
 REQUIRES_JS = True
 
 CARD_RE = re.compile(
-    r"(?P<name>Premium \d+)\s*nbn[^\d]*(?P<speed>\d+/\d+)\s*Unlimited Data Allowance\*\s*\$(?P<price>[\d.]+)\s*/month"
-    r"(?:.*?Anticipated Typical Evening[^\d]*(?P<evening>\d+)\s*Mbps)?",
+    r"(?P<name>(?:Standard|Home Fast|Super ?Fast|Ultra ?Fast|Hyper ?Fast) \d+)\s*nbn[^\d$]*(?P<speed>\d+/\d+)\s*"
+    r"Unlimited Data Allowance\*?\s*\$\s*(?P<price>[\d.]+)\s*/month"
+    r"(?:\s*for the first\s*(?P<months>\d+)\s*months\W*then\s*\$\s*(?P<ongoing>[\d.]+))?"
+    r"(?:(?!Unlimited Data Allowance).)*?Typical Evening Speed\s*(?P<evening>\d+)\s*Mbps",
     re.I | re.DOTALL,
 )
 
@@ -30,7 +38,8 @@ def _parse_plans_from_soup(soup: BeautifulSoup, source_url: str) -> list[NbnPlan
     for match in CARD_RE.finditer(text):
         name = match.group("name")
         speed_raw = match.group("speed")
-        price_monthly = float(match.group("price"))
+        headline = float(match.group("price"))
+        ongoing = match.group("ongoing")
         evening_raw = match.group("evening")
 
         down, up = speed_raw.split("/")
@@ -46,9 +55,9 @@ def _parse_plans_from_soup(soup: BeautifulSoup, source_url: str) -> list[NbnPlan
             NbnPlan(
                 provider=PROVIDER,
                 plan_name=f"{speed_tier} ({name})",
-                price_monthly=price_monthly,
-                promo_price=None,
-                promo_period_months=None,
+                price_monthly=float(ongoing) if ongoing else headline,
+                promo_price=headline if ongoing else None,
+                promo_period_months=int(match.group("months")) if ongoing else None,
                 promo_end_date=None,
                 contract_length="No lock-in contract",
                 speed_tier=speed_tier,

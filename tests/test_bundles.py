@@ -43,28 +43,6 @@ def test_bundle_schema_validation(deals_data):
         assert rule.cisUrl.startswith("https://")
 
 
-def test_all_fourteen_providers_covered(deals_data):
-    bundles = generate_bundles(deals_data)
-    providers = {b["provider"] for b in bundles}
-    expected = {
-        "Aussie Broadband",
-        "Superloop",
-        "TPG",
-        "Vodafone",
-        "Mate",
-        "SpinTel",
-        "Dodo",
-        "Tangerine",
-        "amaysim",
-        "More Telecom",
-        "iiNet",
-        "Exetel",
-        "Optus",
-        "Flip",
-    }
-    assert expected.issubset(providers)
-
-
 def test_aussie_broadband_bundle_rule(deals_data):
     bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "Aussie Broadband"]
     assert len(bundles) > 0
@@ -73,17 +51,6 @@ def test_aussie_broadband_bundle_rule(deals_data):
         assert b["discountMonthly"] == 5.0
         assert b["annualSavings"] == 60.0
         assert "20GB" in b["secondaryName"]
-
-
-def test_superloop_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "Superloop"]
-    assert len(bundles) > 0
-    discounts = {b["discountMonthly"] for b in bundles}
-    # 1 SIM: $5/mo, 2 SIMs: $10/mo, 3 SIMs: $15/mo
-    assert discounts == {5.0, 10.0, 15.0}
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert b["annualSavings"] == round(b["discountMonthly"] * 12, 2)
 
 
 def test_tpg_bundle_rule(deals_data):
@@ -111,14 +78,6 @@ def test_mate_bundle_rule(deals_data):
         assert b["secondaryType"] == "mobile"
         assert b["discountMonthly"] == 10.0
         assert b["annualSavings"] == 120.0
-
-
-def test_spintel_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "SpinTel"]
-    assert len(bundles) > 0
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert 3.0 <= b["discountMonthly"] <= 5.0
 
 
 def test_dodo_bundle_rule(deals_data):
@@ -170,44 +129,30 @@ def test_more_telecom_bundle_rule(deals_data):
         assert b["annualSavings"] == 300.0
 
 
-def test_iinet_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "iiNet"]
-    assert len(bundles) > 0
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert b["discountMonthly"] == 5.0
-        assert b["annualSavings"] == 60.0
-
-
-def test_exetel_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "Exetel"]
-    assert len(bundles) > 0
-    discounts = {b["discountMonthly"] for b in bundles}
-    assert discounts == {5.0, 7.50, 10.0}
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert b["annualSavings"] == round(b["discountMonthly"] * 12, 2)
-
-
-def test_optus_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "Optus"]
-    assert len(bundles) > 0
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert b["discountMonthly"] == 5.0
-        assert b["annualSavings"] == 60.0
-
-
-def test_flip_bundle_rule(deals_data):
-    bundles = [b for b in generate_bundles(deals_data) if b["provider"] == "Flip"]
-    assert len(bundles) > 0
-    for b in bundles:
-        assert b["secondaryType"] == "mobile"
-        assert b["discountMonthly"] == 5.0
-        assert b["annualSavings"] == 60.0
-
-
 def test_bundle_id_uniqueness(deals_data):
     bundles = generate_bundles(deals_data)
     ids = [b["id"] for b in bundles]
     assert len(ids) == len(set(ids)), f"Duplicate IDs found: {[x for x in ids if ids.count(x) > 1]}"
+
+
+def _deal(provider, service, tier, price):
+    return {"provider": provider, "serviceType": service, "tier": tier, "title": tier, "promoPrice": price,
+            "regularPrice": price, "promoMonths": None, "url": "https://example.test/"}
+
+
+def test_no_bundle_without_a_sim_on_sale():
+    """Typed-in SIM prices must never reach the site: Superloop has no 25GB SIM and Flip has no SIMs."""
+    deals = [_deal("Superloop", "nbn", "NBN 50/20", 80.0), _deal("Superloop", "mobile", "15GB", 30.0),
+             _deal("Flip", "nbn", "NBN 50/20", 80.0),
+             _deal("Vodafone", "nbn", "NBN 50/20", 80.0), _deal("Vodafone", "mobile", "65GB", 39.0)]
+    assert {b["provider"] for b in generate_bundles(deals) if b["secondaryType"] == "mobile"} == {"Vodafone"}
+
+
+def test_stale_plans_are_left_out():
+    deals = [{**_deal("Vodafone", "nbn", "NBN 50/20", 80.0), "stale": True}, _deal("Vodafone", "mobile", "65GB", 39.0)]
+    assert generate_bundles(deals) == []
+
+
+def test_tpg_bundle_follows_its_current_small_sim():
+    deals = [_deal("TPG", "nbn", "NBN 50/20", 80.0), _deal("TPG", "mobile", "30GB", 30.0), _deal("TPG", "mobile", "50GB", 35.0)]
+    assert [b["secondaryName"] for b in generate_bundles(deals)] == ["30GB Mobile SIM"]

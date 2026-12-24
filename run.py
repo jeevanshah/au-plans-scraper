@@ -10,6 +10,7 @@ import logging
 import random
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from scraper.price_history import build_price_events, write_history
@@ -134,6 +135,17 @@ PRICE_VARIANCE_WARN_FACTOR = 0.5
 # changelog.json only ever needs to show the last few entries on-site, but
 # keep some history in the file itself in case that ever changes.
 CHANGELOG_MAX_ENTRIES = 40
+
+
+# A price nobody has confirmed for this long isn't something to rank people's bills on.
+STALE_AFTER_DAYS = 30
+
+
+def _is_stale(last_success: str | None) -> bool:
+    if not last_success:
+        return True
+    age = datetime.fromisoformat(now_iso()) - datetime.fromisoformat(last_success)
+    return age.days >= STALE_AFTER_DAYS
 
 
 def _load_json(path: Path):
@@ -346,6 +358,12 @@ def main(argv: list[str] | None = None) -> int:
                 d for d in previous_deals
                 if d.get("provider") == provider_name and d.get("serviceType") == category
             ]
+            stale = _is_stale(previous_status.get("last_success"))
+            for d in kept:
+                # the deals site leaves stale plans out of its rankings
+                d.pop("stale", None)
+                if stale:
+                    d["stale"] = True
             all_deals.extend(kept)
             consecutive_failures += 1
             meta[meta_key] = {

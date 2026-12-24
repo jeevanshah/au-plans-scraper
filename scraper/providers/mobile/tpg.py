@@ -13,7 +13,7 @@ URL = "https://www.tpg.com.au/mobile-plans"
 REQUIRES_JS = True
 
 HEADER_RE = re.compile(r"(\d+)GB\s+(\w+)\s+Plan")
-PROMO_RE = re.compile(r"\$(\d+)\s*/mth\s*\.(\d+)\s*for (\d+) months?")
+PROMO_RE = re.compile(r"\$\s*(\d+)\s*/mth\s*(?:\.(\d+)\s*)?for (\d+) months?")
 # The ongoing-price clause after the promo period, up to the next section --
 # phrasing varies ("then $X or $Y with a TPG internet plan" vs "then $X with
 # a linked TPG internet plan. Otherwise, $Y") so we grab everything between
@@ -64,7 +64,7 @@ def scrape() -> list[MobilePlan]:
                 provider=PROVIDER,
                 plan_name=f"{tier_name} Plan",
                 price_monthly=price_monthly,
-                promo_price=float(f"{promo_dollars}.{promo_cents}"),
+                promo_price=float(f"{promo_dollars}.{promo_cents or 0}"),
                 promo_period_months=int(promo_months),
                 contract_length="Month-to-month",
                 data_allowance_gb=float(data_gb),
