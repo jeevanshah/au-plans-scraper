@@ -20,6 +20,7 @@ from scraper.providers.mobile import amaysim as mobile_amaysim
 from scraper.providers.mobile import aussie_broadband_mobile as mobile_aussiebb
 from scraper.providers.mobile import boost as mobile_boost
 from scraper.providers.mobile import dodo_mobile
+from scraper.providers.mobile import etel as mobile_etel
 from scraper.providers.mobile import felix as mobile_felix
 from scraper.providers.mobile import kogan as mobile_kogan
 from scraper.providers.mobile import mate as mobile_mate
@@ -87,6 +88,7 @@ PROVIDERS = [
     (dodo_mobile, "mobile", mobile_plan_to_deal),
     (mobile_aussiebb, "mobile", mobile_plan_to_deal),
     (mobile_lyca, "mobile", mobile_plan_to_deal),
+    (mobile_etel, "mobile", mobile_plan_to_deal),
     (nbn_vodafone, "nbn", nbn_plan_to_deal),
     (nbn_spintel, "nbn", nbn_plan_to_deal),
     (nbn_tpg, "nbn", nbn_plan_to_deal),
