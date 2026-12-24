@@ -40,7 +40,7 @@ from scraper.base import fetch_static, parse_price
 from scraper.schema import NbnPlan, now_iso
 
 PROVIDER = "Arctel"
-URL = "https://arctel.com.au/"
+URL = "https://arctel.com.au/resi-nbn/"  # the homepage stopped showing prices in Dec 2026
 REQUIRES_JS = False
 
 DOWNLOAD_RE = re.compile(r"([\d.]+)\s*Mbps</span></h3>\s*<p><sup>DOWNLOAD</sup>")
@@ -153,5 +153,5 @@ def scrape() -> list[NbnPlan]:
 
     plans = list(by_tier.values())
     if not plans:
-        raise RuntimeError("scrape() could not parse any plans from the Arctel homepage")
+        raise RuntimeError("scrape() could not parse any plans from the Arctel plans page")
     return plans

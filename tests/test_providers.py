@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import pytest
 from bs4 import BeautifulSoup
 
 from scraper.providers.mobile import amaysim as mobile_amaysim
@@ -1253,15 +1254,62 @@ def test_skymesh_nbn(monkeypatch):
         assert p.direct_url == "https://www.skymesh.net.au/nbn-services/nbn-fibre"
 
 
+def _prices(plans):
+    return {p.speed_tier: (p.promo_price, p.promo_period_months, p.price_monthly) for p in plans}
+
+
 def test_activ8me_nbn(monkeypatch):
-    monkeypatch.setattr(activ8me_nbn, "fetch_js", lambda url, **kw: _soup("activ8me_nbn.html"))
+    monkeypatch.setattr(activ8me_nbn, "fetch_js", lambda url, **kw: _soup("activ8me_nbn_fibre.html"))
     plans = activ8me_nbn.scrape()
-    assert len(plans) == 3
-    for p in plans:
-        assert p.provider == "Activ8me"
-        assert p.price_monthly > 0
-        assert p.typical_evening_speed_mbps > 0
-        assert p.direct_url == "https://www.activ8me.net.au/internet/nbn-plans/"
+    assert _prices(plans) == {
+        "NBN 25/10": (44.95, 6, 74.95),
+        "NBN 50/20": (54.95, 6, 84.95),
+        "NBN 100/20": (69.95, 6, 99.95),
+        "NBN 500/50": (69.95, 6, 99.95),
+        "NBN 750/50": (84.95, 6, 114.95),
+    }
+    assert {p.speed_tier: p.typical_evening_speed_mbps for p in plans}["NBN 100/20"] == 93
+
+
+def test_activ8me_nbn_refuses_satellite_plans(monkeypatch):
+    # the old URL served Sky Muster cards, which were published as fixed-line NBN
+    monkeypatch.setattr(activ8me_nbn, "fetch_js", lambda url, **kw: _soup("activ8me_satellite_promo.html"))
+    with pytest.raises(RuntimeError):
+        activ8me_nbn.scrape()
+
+
+def test_activ8me_satellite_reads_the_ongoing_price(monkeypatch):
+    monkeypatch.setattr(satellite_activ8me, "fetch_js", lambda url, **kw: _soup("activ8me_satellite_promo.html"))
+    plans = satellite_activ8me.scrape()
+    assert [(p.promo_price, p.promo_period_months, p.price_monthly) for p in plans] == [
+        (39.0, 6, 69.0), (54.0, 6, 84.0), (79.0, 6, 109.0)]
+
+
+def test_neptune_nbn_split_dollar_sign(monkeypatch):
+    monkeypatch.setattr(nbn_neptune, "fetch_js", lambda url, **kw: _soup("neptune_cis_dec2026.html"))
+    assert {p.speed_tier: p.price_monthly for p in nbn_neptune.scrape()} == {
+        "NBN 25/10": 60, "NBN 1000/100": 110, "NBN 250/100": 105, "NBN 1000/400": 135}
+
+
+def test_arctel_plans_page(monkeypatch):
+    monkeypatch.setattr(arctel, "fetch_static", lambda url: _soup("arctel_resi_nbn.html"))
+    assert _prices(arctel.scrape()) == {
+        "NBN 25/10": (45.99, 6, 51.99), "NBN 500/50": (59.99, 6, 84.99),
+        "NBN 750/50": (74.99, 6, 99.99), "NBN 1000/100": (84.99, 6, 112.99)}
+
+
+def test_dodo_mobile_new_tiles(monkeypatch):
+    monkeypatch.setattr(dodo_mobile, "fetch_static", lambda url: _soup("dodo_mobile_dec2026.html"))
+    plans = dodo_mobile.scrape()
+    assert [(p.plan_name, p.promo_price, p.promo_period_months, p.price_monthly) for p in plans] == [
+        ("25GB", None, None, 25.0), ("40GB", 15.0, 4, 30.0), ("80GB", 20.0, 4, 40.0)]
+    assert plans[1].promo_end_date == "2027-02-02"
+
+
+def test_tpg_mobile_price_without_cents(monkeypatch):
+    monkeypatch.setattr(mobile_tpg, "fetch_js", lambda url, **kw: _soup("tpg_mobile_dec2026.html"))
+    assert [(p.data_allowance_gb, p.promo_price, p.price_monthly) for p in mobile_tpg.scrape()] == [
+        (30, 15.0, 30.0), (50, 15.0, 35.0), (100, 20.0, 45.0)]
 
 
 def test_buddy_telco_nbn(monkeypatch):

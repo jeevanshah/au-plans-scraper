@@ -25,10 +25,10 @@ REQUIRES_JS = False
 
 GB_RE = re.compile(r"(\d+)\s*GB", re.I)
 PRICE_BLOCK_RE = re.compile(r"\d+\s*GB\s+(.*?/mth)", re.I | re.S)
-DOLLAR_RE = re.compile(r"\$\s*(\d+\.?\d*)")
+DOLLAR_RE = re.compile(r"\$\s*(\d+(?:\.\s*\d+)?)")  # cents sit in a <sup>, so "$15. 00"
 PROMO_BANNER_RE = re.compile(r"(?:(\d+)%\s*OFF\s+FOR\s+FIRST\s+(\d+)\s+MONTHS)", re.I)
 OFFER_ENDS_RE = re.compile(
-    r"[Oo]ffer\s+ends\s+(\d{1,2})\s+(January|February|March|April|May|June|"
+    r"[Oo]ffers?\s+ends?\s+(\d{1,2})\s+(January|February|March|April|May|June|"
     r"July|August|September|October|November|December)\s*(\d{4})?", re.I
 )
 
@@ -57,7 +57,7 @@ def scrape():
     plans = []
     seen_gb = set()
 
-    for tile in soup.find_all("div", class_="plan-tile"):
+    for tile in soup.find_all("div", class_=["plan-tile", "plan-tile-mobile"]):
         txt = tile.get_text(" ", strip=True)
         if len(txt) < 40:
             continue
@@ -79,7 +79,7 @@ def scrape():
         if not price_block_m:
             continue
         prices = DOLLAR_RE.findall(price_block_m.group(1))
-        vals = [float(p) for p in prices if float(p) > 1]
+        vals = [v for v in (float(p.replace(" ", "")) for p in prices) if v > 1]
         if not vals:
             continue
 

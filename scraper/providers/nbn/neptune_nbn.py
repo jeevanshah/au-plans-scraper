@@ -74,7 +74,7 @@ def scrape() -> list[NbnPlan]:
             continue
         down_mbps, up_mbps = plan_m.groups()
 
-        price_m = re.search(r"\$(\d+\.?\d*)", price_text)
+        price_m = re.search(r"\$\s*(\d+\.?\d*)", price_text)  # "$" and "60" are separate text nodes
         typical_down_m = re.search(r"(\d+)", typical_down_text)
         if not (price_m and typical_down_m):
             continue

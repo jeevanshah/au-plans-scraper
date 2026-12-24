@@ -44,6 +44,9 @@ class BundleDeal(BaseModel):
     bundleRule: BundleRuleInfo
 
 
+_GB_RE = re.compile(r"(\d+(?:\.\d+)?)\s*GB", re.I)
+
+
 def _slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -103,6 +106,8 @@ def generate_bundles(all_deals: list[dict], month_key: str | None = None) -> lis
     mobile_by_provider: dict[str, list[dict]] = {}
 
     for deal in all_deals:
+        if deal.get("stale"):
+            continue
         provider = deal.get("provider", "")
         service_type = deal.get("serviceType", "")
         if service_type == "nbn":
@@ -253,9 +258,10 @@ def generate_bundles(all_deals: list[dict], month_key: str | None = None) -> lis
     # 3. TPG: $5/mo discount when bundling NBN with TPG Mobile SIM
     tpg_nbn = nbn_by_provider.get("TPG", [])
     tpg_mob = mobile_by_provider.get("TPG", [])
-    tpg_sim = next((m for m in tpg_mob if "25GB" in m.get("tier", "")), None)
-    tpg_sim_reg = tpg_sim.get("regularPrice", 25.0) if tpg_sim else 25.0
-    tpg_sim_name = "25GB Mobile SIM"
+    # TPG resizes its small plan often, so follow whatever the feed says it is
+    tpg_sim = min(tpg_mob, key=lambda m: m.get("regularPrice") or 1e9, default=None)
+    tpg_sim_reg = tpg_sim["regularPrice"] if tpg_sim else 25.0
+    tpg_sim_name = f"{tpg_sim['tier']} Mobile SIM" if tpg_sim else "25GB Mobile SIM"
     tpg_rule = BundleRuleInfo(
         hasBundle=True,
         type="mobile",
@@ -577,7 +583,8 @@ def generate_bundles(all_deals: list[dict], month_key: str | None = None) -> lis
     amay_nbn = nbn_by_provider.get("amaysim", [])
     amay_mob = mobile_by_provider.get("amaysim", [])
     amay_sim = next((m for m in amay_mob if "15GB" in m.get("tier", "")), None)
-    amay_sim_reg = amay_sim.get("regularPrice", 15.0) if amay_sim else 15.0
+    # amaysim bills every 28 days: 13 payments a year, not 12
+    amay_sim_reg = round(amay_sim["regularPrice"] * 13 / 12, 2) if amay_sim else 15.0
     amay_sim_name = "15GB Mobile SIM"
     amay_rule = BundleRuleInfo(
         hasBundle=True,
@@ -906,6 +913,24 @@ def generate_bundles(all_deals: list[dict], month_key: str | None = None) -> lis
                 bundleRule=flip_rule,
             )
         )
+
+    # Never publish a bundle priced on a SIM we can't see for sale. Several of the
+    # blocks above carry typed-in SIM prices; in Dec 2026 Superloop no longer sold
+    # its "25GB for $20" SIM and Flip had stopped selling mobile altogether.
+    on_sale = {
+        (provider, float(m.group(1)))
+        for provider, plans in mobile_by_provider.items()
+        for plan in plans
+        if (m := _GB_RE.search(plan.get("tier") or ""))
+    }
+
+    def sim_is_on_sale(b: BundleDeal) -> bool:
+        if b.secondaryType != "mobile":
+            return True
+        m = _GB_RE.search(b.secondaryName)
+        return bool(m) and (b.provider, float(m.group(1))) in on_sale
+
+    bundles = [b for b in bundles if sim_is_on_sale(b)]
 
     # Deduplicate bundles by ID just in case
     seen_ids: set[str] = set()

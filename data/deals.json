@@ -1646,7 +1646,8 @@
     "dealChannelLabel": "WhistleOut Special",
     "directPublicPromoPrice": 44.0,
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $3/mo for 6 months ($18 total) compared to the direct website.",
-    "directUrl": "https://www.spintel.net.au/nbn"
+    "directUrl": "https://www.spintel.net.au/nbn",
+    "stale": true
   },
   {
     "id": "spintel-nbn-25-5-2026-10",
@@ -1669,7 +1670,8 @@
     "dealChannelLabel": "WhistleOut Special",
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $3/mo for 6 months ($18 total) compared to the direct website.",
     "directUrl": "https://www.spintel.net.au/nbn",
-    "directPublicPromoPrice": 59.0
+    "directPublicPromoPrice": 59.0,
+    "stale": true
   },
   {
     "id": "spintel-nbn-500-50-2026-10",
@@ -1691,7 +1693,8 @@
     "dealChannel": "partner_exclusive",
     "dealChannelLabel": "WhistleOut Special",
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $3/mo for 6 months compared to the direct website.",
-    "directUrl": "https://www.spintel.net.au/nbn"
+    "directUrl": "https://www.spintel.net.au/nbn",
+    "stale": true
   },
   {
     "id": "spintel-nbn-750-50-2026-10",
@@ -1714,7 +1717,8 @@
     "dealChannelLabel": "WhistleOut Special",
     "directPublicPromoPrice": 84.0,
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $15/mo for 6 months ($90 total) compared to the direct website.",
-    "directUrl": "https://www.spintel.net.au/nbn"
+    "directUrl": "https://www.spintel.net.au/nbn",
+    "stale": true
   },
   {
     "id": "spintel-nbn-250-25-2026-10",
@@ -1736,7 +1740,8 @@
     "dealChannel": "partner_exclusive",
     "dealChannelLabel": "WhistleOut Special",
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $3/mo for 6 months compared to the direct website.",
-    "directUrl": "https://www.spintel.net.au/nbn"
+    "directUrl": "https://www.spintel.net.au/nbn",
+    "stale": true
   },
   {
     "id": "spintel-nbn-1000-100-2026-10",
@@ -1759,7 +1764,8 @@
     "dealChannelLabel": "WhistleOut Special",
     "howToGet": "Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $18/mo for 6 months ($108 total) compared to the direct website.",
     "directUrl": "https://www.spintel.net.au/nbn",
-    "directPublicPromoPrice": 94.0
+    "directPublicPromoPrice": 94.0,
+    "stale": true
   },
   {
     "id": "tpg-nbn-100-20-nbn100-2026-12",
@@ -2155,7 +2161,8 @@
     "typicalEveningSpeed": 24.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-50-20-2026-10",
@@ -2173,7 +2180,8 @@
     "typicalEveningSpeed": 48.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-100-20-2026-10",
@@ -2191,7 +2199,8 @@
     "typicalEveningSpeed": 95.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-500-50-2026-10",
@@ -2209,7 +2218,8 @@
     "typicalEveningSpeed": 475.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-750-50-2026-10",
@@ -2227,7 +2237,8 @@
     "typicalEveningSpeed": 713.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-1000-100-2026-10",
@@ -2245,7 +2256,8 @@
     "typicalEveningSpeed": 880.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-2000-100-2026-10",
@@ -2263,7 +2275,8 @@
     "typicalEveningSpeed": 1760.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-250-100-2026-10",
@@ -2281,7 +2294,8 @@
     "typicalEveningSpeed": 238.0,
     "techType": null,
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-500-200-2026-10",
@@ -2299,7 +2313,8 @@
     "typicalEveningSpeed": 475.0,
     "techType": "Fibre",
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-1000-400-2026-10",
@@ -2317,7 +2332,8 @@
     "typicalEveningSpeed": 880.0,
     "techType": "Fibre",
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-2000-200-2026-10",
@@ -2335,7 +2351,8 @@
     "typicalEveningSpeed": 1760.0,
     "techType": "Fibre",
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "neptune-internet-nbn-2000-500-2026-10",
@@ -2353,7 +2370,8 @@
     "typicalEveningSpeed": 1760.0,
     "techType": "Fibre",
     "postedAt": "2026-10-22",
-    "_source": "Neptune Internet official site, verified 2026-10-22"
+    "_source": "Neptune Internet official site, verified 2026-10-22",
+    "stale": true
   },
   {
     "id": "more-telecom-nbn-25-10-value-2026-12",
@@ -4423,67 +4441,109 @@
     "directUrl": "https://www.skymesh.net.au/nbn-services/nbn-fibre"
   },
   {
-    "id": "activ8me-nbn-25-5-nbn-25-5-premium-25-2026-12",
+    "id": "activ8me-nbn-25-10-nbn-25-10-standard-25-2026-12",
     "provider": "Activ8me",
-    "title": "NBN 25/5 (Premium 25)",
+    "title": "NBN 25/10 (Standard 25)",
     "category": "Utilities",
-    "description": "NBN 25/5 plan. Unlimited data, no lock-in contract.",
-    "promoPrice": 39.0,
-    "regularPrice": 39.0,
-    "promoMonths": null,
+    "description": "NBN 25/10 plan discounted for the first 6 months for new customers. Unlimited data, no lock-in contract.",
+    "promoPrice": 44.95,
+    "regularPrice": 74.95,
+    "promoMonths": 6,
     "validUntil": null,
-    "url": "https://www.activ8me.net.au/internet/nbn-plans/",
+    "url": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc",
     "serviceType": "nbn",
-    "tier": "NBN 25/5",
-    "typicalEveningSpeed": 21.0,
+    "tier": "NBN 25/10",
+    "typicalEveningSpeed": 25.0,
     "techType": null,
-    "postedAt": "2026-12-03",
-    "_source": "Activ8me official site, verified 2026-12-03",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.activ8me.net.au/internet/nbn-plans/"
+    "directUrl": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
   },
   {
-    "id": "activ8me-nbn-50-20-nbn-50-20-premium-50-2026-12",
+    "id": "activ8me-nbn-50-20-nbn-50-20-standard-50-2026-12",
     "provider": "Activ8me",
-    "title": "NBN 50/20 (Premium 50)",
+    "title": "NBN 50/20 (Standard 50)",
     "category": "Utilities",
-    "description": "NBN 50/20 plan. Unlimited data, no lock-in contract.",
-    "promoPrice": 54.0,
-    "regularPrice": 54.0,
-    "promoMonths": null,
+    "description": "NBN 50/20 plan discounted for the first 6 months for new customers. Unlimited data, no lock-in contract.",
+    "promoPrice": 54.95,
+    "regularPrice": 84.95,
+    "promoMonths": 6,
     "validUntil": null,
-    "url": "https://www.activ8me.net.au/internet/nbn-plans/",
+    "url": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc",
     "serviceType": "nbn",
     "tier": "NBN 50/20",
-    "typicalEveningSpeed": 38.0,
+    "typicalEveningSpeed": 50.0,
     "techType": null,
-    "postedAt": "2026-12-03",
-    "_source": "Activ8me official site, verified 2026-12-03",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.activ8me.net.au/internet/nbn-plans/"
+    "directUrl": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
   },
   {
-    "id": "activ8me-nbn-100-20-nbn-100-20-premium-100-2026-12",
+    "id": "activ8me-nbn-100-20-nbn-100-20-home-fast-100-2026-12",
     "provider": "Activ8me",
-    "title": "NBN 100/20 (Premium 100)",
+    "title": "NBN 100/20 (Home Fast 100)",
     "category": "Utilities",
-    "description": "NBN 100/20 plan. Unlimited data, no lock-in contract.",
-    "promoPrice": 79.0,
-    "regularPrice": 79.0,
-    "promoMonths": null,
+    "description": "NBN 100/20 plan discounted for the first 6 months for new customers. Unlimited data, no lock-in contract.",
+    "promoPrice": 69.95,
+    "regularPrice": 99.95,
+    "promoMonths": 6,
     "validUntil": null,
-    "url": "https://www.activ8me.net.au/internet/nbn-plans/",
+    "url": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc",
     "serviceType": "nbn",
     "tier": "NBN 100/20",
-    "typicalEveningSpeed": 63.0,
+    "typicalEveningSpeed": 93.0,
     "techType": null,
-    "postedAt": "2026-12-03",
-    "_source": "Activ8me official site, verified 2026-12-03",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.activ8me.net.au/internet/nbn-plans/"
+    "directUrl": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
+  },
+  {
+    "id": "activ8me-nbn-500-50-nbn-500-50-home-fast-500-2026-12",
+    "provider": "Activ8me",
+    "title": "NBN 500/50 (Home Fast 500)",
+    "category": "Utilities",
+    "description": "NBN 500/50 plan discounted for the first 6 months for new customers. Unlimited data, no lock-in contract.",
+    "promoPrice": 69.95,
+    "regularPrice": 99.95,
+    "promoMonths": 6,
+    "validUntil": null,
+    "url": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc",
+    "serviceType": "nbn",
+    "tier": "NBN 500/50",
+    "typicalEveningSpeed": 491.0,
+    "techType": null,
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
+    "dealChannel": "direct",
+    "dealChannelLabel": "Direct Public Offer",
+    "directUrl": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
+  },
+  {
+    "id": "activ8me-nbn-750-50-nbn-750-50-super-fast-750-2026-12",
+    "provider": "Activ8me",
+    "title": "NBN 750/50 (Super Fast 750)",
+    "category": "Utilities",
+    "description": "NBN 750/50 plan discounted for the first 6 months for new customers. Unlimited data, no lock-in contract.",
+    "promoPrice": 84.95,
+    "regularPrice": 114.95,
+    "promoMonths": 6,
+    "validUntil": null,
+    "url": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc",
+    "serviceType": "nbn",
+    "tier": "NBN 750/50",
+    "typicalEveningSpeed": 738.0,
+    "techType": null,
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
+    "dealChannel": "direct",
+    "dealChannelLabel": "Direct Public Offer",
+    "directUrl": "https://www.activ8me.net.au/internet/nbn-fibre-fttp-hfc"
   },
   {
     "id": "buddy-telco-nbn-25-10-nbn-25-10-buddy-25-2026-12",
@@ -4858,7 +4918,8 @@
     "_source": "Starlink official site, verified 2026-11-20",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.starlink.com/au/residential"
+    "directUrl": "https://www.starlink.com/au/residential",
+    "stale": true
   },
   {
     "id": "starlink-starlink-residential-200-mbps-2026-11",
@@ -4879,7 +4940,8 @@
     "_source": "Starlink official site, verified 2026-11-20",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.starlink.com/au/residential"
+    "directUrl": "https://www.starlink.com/au/residential",
+    "stale": true
   },
   {
     "id": "starlink-starlink-residential-max-2026-11",
@@ -4900,25 +4962,26 @@
     "_source": "Starlink official site, verified 2026-11-20",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
-    "directUrl": "https://www.starlink.com/au/residential"
+    "directUrl": "https://www.starlink.com/au/residential",
+    "stale": true
   },
   {
     "id": "activ8me-sky-muster-premium-25-25-5-2026-12",
     "provider": "Activ8me",
     "title": "Premium 25 (25/5) (Sky Muster)",
     "category": "Utilities",
-    "description": "Sky Muster satellite plan (Unlimited data). Month-to-month contract.",
+    "description": "Sky Muster satellite plan (Unlimited data) discounted for the first 6 months for new customers. Month-to-month contract.",
     "promoPrice": 39.0,
-    "regularPrice": 39.0,
-    "promoMonths": null,
+    "regularPrice": 69.0,
+    "promoMonths": 6,
     "validUntil": null,
     "url": "https://www.activ8me.net.au/internet/skymuster",
     "serviceType": "satellite",
     "tier": "Sky Muster Premium 25 (25/5)",
     "techType": "Sky Muster",
     "upfrontHardwareCost": null,
-    "postedAt": "2026-12-23",
-    "_source": "Activ8me official site, verified 2026-12-23",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
     "directUrl": "https://www.activ8me.net.au/internet/skymuster"
@@ -4928,18 +4991,18 @@
     "provider": "Activ8me",
     "title": "Premium 50 (50/5) (Sky Muster)",
     "category": "Utilities",
-    "description": "Sky Muster satellite plan (Unlimited data). Month-to-month contract.",
+    "description": "Sky Muster satellite plan (Unlimited data) discounted for the first 6 months for new customers. Month-to-month contract.",
     "promoPrice": 54.0,
-    "regularPrice": 54.0,
-    "promoMonths": null,
+    "regularPrice": 84.0,
+    "promoMonths": 6,
     "validUntil": null,
     "url": "https://www.activ8me.net.au/internet/skymuster",
     "serviceType": "satellite",
     "tier": "Sky Muster Premium 50 (50/5)",
     "techType": "Sky Muster",
     "upfrontHardwareCost": null,
-    "postedAt": "2026-12-23",
-    "_source": "Activ8me official site, verified 2026-12-23",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
     "directUrl": "https://www.activ8me.net.au/internet/skymuster"
@@ -4949,18 +5012,18 @@
     "provider": "Activ8me",
     "title": "Premium 100 (100/5) (Sky Muster)",
     "category": "Utilities",
-    "description": "Sky Muster satellite plan (Unlimited data). Month-to-month contract.",
+    "description": "Sky Muster satellite plan (Unlimited data) discounted for the first 6 months for new customers. Month-to-month contract.",
     "promoPrice": 79.0,
-    "regularPrice": 79.0,
-    "promoMonths": null,
+    "regularPrice": 109.0,
+    "promoMonths": 6,
     "validUntil": null,
     "url": "https://www.activ8me.net.au/internet/skymuster",
     "serviceType": "satellite",
     "tier": "Sky Muster Premium 100 (100/5)",
     "techType": "Sky Muster",
     "upfrontHardwareCost": null,
-    "postedAt": "2026-12-23",
-    "_source": "Activ8me official site, verified 2026-12-23",
+    "postedAt": "2026-12-24",
+    "_source": "Activ8me official site, verified 2026-12-24",
     "dealChannel": "direct",
     "dealChannelLabel": "Direct Public Offer",
     "directUrl": "https://www.activ8me.net.au/internet/skymuster"

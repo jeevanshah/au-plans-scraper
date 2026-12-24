@@ -13,7 +13,8 @@ REQUIRES_JS = True
 
 CARD_RE = re.compile(
     r"(?P<name>Premium \d+)\s*nbn\s*.?\s*(?P<speed>\d+/\d+)\s*Unlimited Data Allowance\*\s*"
-    r"\$(?P<price>[\d.]+)\s*/month"
+    r"\$\s*(?P<price>[\d.]+)\s*/month"
+    r"(?:\s*for the first\s*(?P<months>\d+)\s*months\W*then\s*\$\s*(?P<ongoing>[\d.]+))?"
 )
 
 
@@ -32,15 +33,17 @@ def scrape() -> list[SatellitePlan]:
         seen_names.add(plan_name)
 
         speed_tier = match.group("speed")
-        price_monthly = float(match.group("price"))
+        headline = float(match.group("price"))
+        ongoing = match.group("ongoing")
+        price_monthly = float(ongoing) if ongoing else headline
 
         plans.append(
             SatellitePlan(
                 provider=PROVIDER,
                 plan_name=f"{plan_name} ({speed_tier})",
                 price_monthly=price_monthly,
-                promo_price=None,
-                promo_period_months=None,
+                promo_price=headline if ongoing else None,
+                promo_period_months=int(match.group("months")) if ongoing else None,
                 upfront_hardware_cost=None,
                 data_allowance_gb=None,
                 is_unlimited_data=True,
