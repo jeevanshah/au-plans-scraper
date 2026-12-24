@@ -1140,17 +1140,21 @@ def test_transform_mobile_deal_shape(monkeypatch):
 
 # ========== Satellite tests ==========
 
+# copied from Starlink's feed on 2026-12-24
+STARLINK_FEED = {"subscriptions": [
+    {"productId": f"au-consumer-subscription-residential{slug}-rental-0526", "description": name, "customerFacingPrice": price,
+     "adjustedPrice": price / 2, "durationInMonths": 6, "promoEndDate": "2026-12-27T08:00:00+00:00", "isoCurrencyCode": "AUD"}
+    for slug, name, price in (("-100-mbps", "Residential - 100 Mbps", 75), ("-200-mbps", "Residential - 200 Mbps", 110), ("", "Residential - Max", 150))
+] + [{"productId": "au-consumer-subscription-roam-100-0526", "description": "Roam - 100GB", "customerFacingPrice": 85, "isoCurrencyCode": "AUD"}]}
+
+
 def test_starlink_satellite(monkeypatch):
-    monkeypatch.setattr(satellite_starlink, "fetch_js", lambda url, **kw: _soup("starlink_satellite.html"))
+    monkeypatch.setattr(satellite_starlink, "_feed", lambda: STARLINK_FEED)
     plans = satellite_starlink.scrape()
-    assert len(plans) == 3
-    names = {p.plan_name for p in plans}
-    assert names == {"Residential - 100 Mbps", "Residential - 200 Mbps", "Residential - Max"}
-    for p in plans:
-        assert p.provider == "Starlink"
-        assert p.network == "Starlink"
-        assert p.price_monthly > 0
-        assert p.is_unlimited_data is True
+    assert [(p.plan_name, p.price_monthly, p.promo_price) for p in plans] == [
+        ("Residential - 100 Mbps", 75, None), ("Residential - 200 Mbps", 110, None), ("Residential - Max", 150, None)]
+    assert plans[0].how_to_get == ("Offer in select areas: A$37.50 a month for the first 6 months, if you order by "
+                                   "27 December 2026. Enter your address on Starlink's page to see if you get it.")
 
 
 def test_activ8me_satellite(monkeypatch):
@@ -1167,14 +1171,14 @@ def test_activ8me_satellite(monkeypatch):
 
 
 def test_transform_satellite_deal_shape(monkeypatch):
-    monkeypatch.setattr(satellite_starlink, "fetch_js", lambda url, **kw: _soup("starlink_satellite.html"))
+    monkeypatch.setattr(satellite_starlink, "_feed", lambda: STARLINK_FEED)
     plan = satellite_starlink.scrape()[0]
     deal = satellite_plan_to_deal(plan)
     expected_keys = {
         "id", "provider", "title", "category", "description", "promoPrice",
         "regularPrice", "promoMonths", "validUntil", "url", "serviceType",
         "tier", "techType", "upfrontHardwareCost", "postedAt", "_source",
-        "directUrl", "dealChannel", "dealChannelLabel",
+        "directUrl", "dealChannel", "dealChannelLabel", "howToGet",
     }
     assert set(deal.keys()) == expected_keys
     assert deal["serviceType"] == "satellite"

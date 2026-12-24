@@ -1,67 +1,86 @@
-"""Starlink Australia residential plans scraper. JS-rendered (React/MUI single-page
-app) -- prices are baked into the initial page render, so no address entry is needed."""
-import re
+"""Starlink Australia home plans, from the price feed its own page reads.
 
-from scraper.base import fetch_js
+Since late Nov 2026 the Residential page asks for an address before it shows a price
+per plan, so there is nothing left on it to scrape. The feed still lists every plan:
+customerFacingPrice is the standard price, adjustedPrice the current offer.
+
+Offers are "in select areas" only, so plans are listed at the standard price and the
+offer goes in how_to_get. The old scraper read the offer price as the ongoing one: the
+$52.50, $77 and $105 it last saw were 30% off $75, $110 and $150.
+"""
+import logging
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import requests
+
+from scraper.base import DEFAULT_TIMEOUT, USER_AGENT
 from scraper.schema import SatellitePlan, now_iso
+
+logger = logging.getLogger("scraper")
 
 PROVIDER = "Starlink"
 URL = "https://www.starlink.com/au/residential"
-DIRECT_URL = "https://www.starlink.com/au/residential"
-REQUIRES_JS = True
+FEED = "https://starlink.com/api/webagg/v1/public/marketing/availability?invitationTypeCode=1&isoCountryCode=AU"
+REQUIRES_JS = False
 
-PRICE_RE = re.compile(r"SERVICE STARTING AT A\$(?P<price>[\d.]+)\s*/mo")
+
+def _feed_in_browser() -> dict:
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            page = browser.new_page(user_agent=USER_AGENT)
+            page.goto("https://starlink.com/au/residential", wait_until="load", timeout=45000)
+            return page.evaluate("url => fetch(url).then(r => r.json())", FEED)
+        finally:
+            browser.close()
+
+
+def _feed() -> dict:
+    try:
+        resp = requests.get(FEED, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}, timeout=DEFAULT_TIMEOUT)
+        resp.raise_for_status()
+        return resp.json()
+    except Exception as exc:
+        logger.warning("Starlink: feed failed (%s), trying it in a browser", exc)
+        return _feed_in_browser()
+
+
+def _offer(sub: dict) -> str | None:
+    offer, months = sub.get("adjustedPrice"), sub.get("durationInMonths")
+    if not offer or not months or offer >= sub["customerFacingPrice"]:
+        return None
+    note = f"Offer in select areas: A${offer:.2f} a month for the first {months} months"
+    if sub.get("promoEndDate"):
+        ends = datetime.fromisoformat(sub["promoEndDate"]).astimezone(ZoneInfo("Australia/Sydney"))
+        note += f", if you order by {ends.day} {ends:%B %Y}"
+    return note + ". Enter your address on Starlink's page to see if you get it."
 
 
 def scrape() -> list[SatellitePlan]:
-    soup = fetch_js(URL, wait_until="load", settle_ms=3000)
-    plans = []
     scraped_at = now_iso()
-
-    for h4 in soup.find_all("h4", class_=lambda c: c and "MuiTypography-h4" in c):
-        name_text = h4.get_text(strip=True)
-        if not name_text.startswith("Residential"):
+    plans = []
+    for sub in _feed().get("subscriptions") or []:
+        if "-residential" not in (sub.get("productId") or "") or not sub.get("customerFacingPrice"):
             continue
-
-        card = h4.parent
-        for _ in range(8):
-            if card is None:
-                break
-            text = card.get_text(" ", strip=True)
-            if "SERVICE STARTING AT" in text and len(text) < 600:
-                break
-            card = card.parent
-        if card is None:
-            continue
-
-        match = PRICE_RE.search(text)
-        if not match:
-            continue
-
-        plan_name = name_text
-        price_monthly = float(match.group("price"))
-
-        # The page states "No upfront hardware cost in select areas" without a numeric
-        # figure, and the actual dish/kit cost is address-dependent -- don't fabricate one.
-        upfront_hardware_cost = None
-
-        plans.append(
-            SatellitePlan(
-                provider=PROVIDER,
-                plan_name=plan_name,
-                price_monthly=price_monthly,
-                promo_price=None,
-                promo_period_months=None,
-                upfront_hardware_cost=upfront_hardware_cost,
-                data_allowance_gb=None,
-                is_unlimited_data=True,
-                network="Starlink",
-                contract_length="No lock-in contract",
-                deal_channel="direct",
-                deal_channel_label="Direct Public Offer",
-                direct_url=DIRECT_URL,
-                source_url=URL,
-                scraped_at=scraped_at,
-            )
-        )
+        if sub.get("isoCurrencyCode") != "AUD":
+            raise RuntimeError(f"Starlink feed is in {sub.get('isoCurrencyCode')}, not AUD")
+        plans.append(SatellitePlan(
+            provider=PROVIDER,
+            plan_name=sub["description"].strip(),
+            price_monthly=float(sub["customerFacingPrice"]),
+            is_unlimited_data=True,
+            network="Starlink",
+            contract_length="No lock-in contract",
+            deal_channel="direct",
+            deal_channel_label="Direct Public Offer",
+            how_to_get=_offer(sub),
+            direct_url=URL,
+            source_url=URL,
+            scraped_at=scraped_at,
+        ))
+    if not plans:
+        raise RuntimeError("no home plans in the Starlink feed")
     return plans
