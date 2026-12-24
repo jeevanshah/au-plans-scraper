@@ -12,7 +12,7 @@ CARD_RE = re.compile(
     r"MONTHS\s+([A-Z ]+?)\s+(NBN\d+/\d+)\s+\$([\d.]+)\s+\$(\d+)\s*\.\s*(\d+)\s*/mth"
 )
 SPEED_RE = re.compile(r"(\d+)\s*Mbps download,\s*(\d+)\s*Mbps upload")
-PROMO_MONTHS_RE = re.compile(r"\$30 MTH OFF FOR (\d+) MONTHS")
+PROMO_MONTHS_RE = re.compile(r"\$\d+ MTH OFF FOR (\d+) MONTHS")
 
 
 def scrape() -> list[NbnPlan]:
