@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-26",
+    "message": "Updated TPG 50GB pricing"
+  },
+  {
+    "date": "2026-12-26",
+    "message": "Updated TPG 100GB pricing"
+  },
+  {
     "date": "2026-12-24",
     "message": "Updated Dodo NBN 25/10 pricing"
   },
@@ -150,13 +158,5 @@
   {
     "date": "2026-12-17",
     "message": "Updated Kogan Internet NBN 1000 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Belong NBN 500/50 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Belong NBN 100/20 pricing"
   }
 ]

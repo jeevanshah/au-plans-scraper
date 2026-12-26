@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-26",
+    "provider": "TPG",
+    "serviceType": "mobile",
+    "tier": "50GB",
+    "title": "Medium Plan 50GB",
+    "billingCycleDays": 30,
+    "changes": {
+      "promoPrice": [
+        17.5,
+        15.0
+      ]
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "provider": "TPG",
+    "serviceType": "mobile",
+    "tier": "100GB",
+    "title": "Large Plan 100GB",
+    "billingCycleDays": 30,
+    "changes": {
+      "promoPrice": [
+        22.5,
+        20.0
+      ]
+    }
+  },
+  {
     "date": "2026-12-22",
     "provider": "Aussie Broadband",
     "serviceType": "nbn",
