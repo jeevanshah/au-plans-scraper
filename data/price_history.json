@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-27",
+    "provider": "TPG",
+    "serviceType": "mobile",
+    "tier": "50GB",
+    "title": "Medium Plan 50GB",
+    "billingCycleDays": 30,
+    "changes": {
+      "promoPrice": [
+        15.0,
+        17.5
+      ]
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "provider": "TPG",
+    "serviceType": "mobile",
+    "tier": "100GB",
+    "title": "Large Plan 100GB",
+    "billingCycleDays": 30,
+    "changes": {
+      "promoPrice": [
+        20.0,
+        22.5
+      ]
+    }
+  },
+  {
     "date": "2026-12-26",
     "provider": "TPG",
     "serviceType": "mobile",

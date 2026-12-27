@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-27",
+    "message": "Updated TPG 50GB pricing"
+  },
+  {
+    "date": "2026-12-27",
+    "message": "Updated TPG 100GB pricing"
+  },
+  {
     "date": "2026-12-26",
     "message": "Updated TPG 50GB pricing"
   },
@@ -150,13 +158,5 @@
   {
     "date": "2026-12-17",
     "message": "Updated Kogan Internet NBN 500 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Kogan Internet NBN 750 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Kogan Internet NBN 1000 pricing"
   }
 ]
