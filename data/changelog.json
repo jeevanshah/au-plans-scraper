@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-29",
+    "message": "Updated Telstra NBN 50 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Telstra NBN 100 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Telstra NBN 750 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Telstra NBN 1000 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Boost Mobile 80GB pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Boost Mobile 110GB pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Boost Mobile 140GB pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Boost Mobile 180GB pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Arctel NBN 25/10 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Arctel NBN 500/50 pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "message": "Updated Arctel NBN 750/50 pricing"
+  },
+  {
     "date": "2026-12-27",
     "message": "Updated TPG 50GB pricing"
   },
@@ -114,49 +158,5 @@
   {
     "date": "2026-12-21",
     "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-20",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-18",
-    "message": "Updated Vodafone 65GB pricing"
-  },
-  {
-    "date": "2026-12-18",
-    "message": "Updated Vodafone 220GB pricing"
-  },
-  {
-    "date": "2026-12-18",
-    "message": "Updated Vodafone 420GB pricing"
-  },
-  {
-    "date": "2026-12-18",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Lyca Mobile 120GB pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Added Moose Mobile 3GB plan"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Kogan Internet NBN 50 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Kogan Internet NBN 100 pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "message": "Updated Kogan Internet NBN 500 pricing"
   }
 ]
